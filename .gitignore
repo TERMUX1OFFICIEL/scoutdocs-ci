@@ -1,0 +1,15 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# PDF receipts are never source code
+*.pdf
+# Local-only browser preview files
+/public-preview/
+# Dependencies and generated output
+node_modules/
+.vercel/
+.DS_Store
+npm-debug.log*

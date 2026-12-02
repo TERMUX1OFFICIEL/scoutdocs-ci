@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123c2e" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Administration — SCOUTDOCS CI</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/main.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="SCOUTDOCS CI — Accueil"
+        >SCOUTDOCS <span>CI</span></a
+      >
+      <a class="back-link" href="/">← Accueil</a>
+    </header>
+    <main class="page-main">
+      <section class="page-heading">
+        <p class="eyebrow">GESTION SÉCURISÉE</p>
+        <h1>Espace administrateur</h1>
+        <p>Déposez les reçus PDF et gérez les documents de l’opération.</p>
+      </section>
+      <section id="admin-login" class="panel auth-panel">
+        <div class="panel-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2>Accès administrateur</h2>
+            <p>Entrez votre code pour ouvrir la session de gestion.</p>
+          </div>
+        </div>
+        <form id="login-form" class="form-stack">
+          <label for="admin-code">Code administrateur</label>
+          <div class="input-row">
+            <input
+              id="admin-code"
+              name="code"
+              type="password"
+              autocomplete="current-password"
+              required
+              maxlength="256"
+              placeholder="Votre code secret"
+            /><button class="button button-primary" type="submit">
+              Accéder
+            </button>
+          </div>
+        </form>
+        <p
+          id="login-message"
+          class="message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+      <div id="admin-workspace" hidden>
+        <section class="panel upload-panel">
+          <div class="panel-heading">
+            <span class="step-number">02</span>
+            <div>
+              <h2>Ajouter des reçus</h2>
+              <p>PDF uniquement · 20 Mo maximum par document.</p>
+            </div>
+          </div>
+          <label id="drop-zone" class="drop-zone" for="pdf-files" tabindex="0">
+            <span class="upload-icon" aria-hidden="true">↑</span
+            ><strong>Glissez vos PDF ici</strong
+            ><span>ou choisissez plusieurs fichiers sur votre appareil</span>
+            <input
+              id="pdf-files"
+              type="file"
+              accept="application/pdf,.pdf"
+              multiple
+            />
+            <span id="file-selection" class="file-selection"
+              >Aucun fichier sélectionné</span
+            >
+          </label>
+          <div class="upload-actions">
+            <button
+              id="upload-button"
+              class="button button-primary"
+              type="button"
+              disabled
+            >
+              Envoyer les reçus</button
+            ><span class="field-hint"
+              >Chaque envoi est validé et chiffré côté serveur.</span
+            >
+          </div>
+          <div
+            id="upload-progress"
+            class="upload-progress"
+            aria-live="polite"
+          ></div>
+          <div
+            id="upload-message"
+            class="message"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </section>
+        <section id="share-panel" class="panel" hidden>
+          <div class="panel-heading"><span class="step-number">↗</span><div><h2>Lien privé du Commissaire national</h2><p>À transmettre uniquement à la personne autorisée. Ce lien donne accès en lecture seule.</p></div></div>
+          <div class="input-row share-row"><input id="share-link" type="text" readonly aria-label="Lien privé du Commissaire"><button id="copy-link" class="button button-secondary" type="button">Copier le lien</button></div>
+        </section>
+        <section class="panel list-panel">
+          <div class="section-title-row">
+            <div class="panel-heading">
+              <span class="step-number">03</span>
+              <div>
+                <h2>Reçus enregistrés</h2>
+                <p id="admin-count">Chargement de la liste…</p>
+              </div>
+            </div>
+            <button
+              id="admin-refresh"
+              class="button button-secondary"
+              type="button"
+            >
+              Actualiser
+            </button>
+          </div>
+          <div id="admin-files" class="file-list" aria-live="polite"></div>
+        </section>
+        <button id="admin-logout" class="text-button" type="button">
+          Fermer la session
+        </button>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <span>SCOUTDOCS CI</span><span>Accès réservé à l’administration.</span>
+    </footer>
+  </body>
+</html>

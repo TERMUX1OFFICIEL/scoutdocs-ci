@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123c2e" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Reçus — SCOUTDOCS CI</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/main.js" defer></script>
+    <script src="/js/consultation.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="SCOUTDOCS CI — Accueil"
+        >SCOUTDOCS <span>CI</span></a
+      >
+      <a class="back-link" href="/">← Accueil</a>
+    </header>
+    <main class="page-main">
+      <section class="page-heading">
+        <p class="eyebrow">ESPACE DE CONSULTATION</p>
+        <h1>Reçus de paiement</h1>
+        <p>
+          Consultez ou téléchargez les justificatifs déposés pour l’opération.
+        </p>
+      </section>
+      <section class="panel list-panel">
+        <div class="section-title-row">
+          <div class="panel-heading">
+            <span class="step-number">PDF</span>
+            <div>
+              <h2>Tous les documents</h2>
+              <p id="viewer-count">Vérification de votre lien privé…</p>
+            </div>
+          </div>
+          <button
+            id="viewer-refresh"
+            class="button button-secondary"
+            type="button"
+          >
+            Actualiser
+          </button>
+        </div>
+        <div
+          id="viewer-message"
+          class="message"
+          role="status"
+          aria-live="polite"
+        ></div>
+        <div id="viewer-files" class="file-list" aria-live="polite"></div>
+        <p class="readonly-note">
+          <span aria-hidden="true">◉</span> Cet espace est en lecture seule.
+          Seul l’administrateur peut gérer les documents.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>SCOUTDOCS CI</span><span>Consultation privée — lecture seule.</span>
+    </footer>
+  </body>
+</html>
